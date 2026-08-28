@@ -1,0 +1,30 @@
+set noteSemitones [dict create A 0 B 2 C 3 D 5 E 7 F 8 G 10]
+set accidentalSemitones [dict create "#" 1 b -1 "" 0]
+ 
+When /player/ wishes to play note /note/ {
+    regexp {^([A-Ga-g])([0-9]?)([#b]?)$} $note -> note octave accidental
+    set noteSt [dict get $noteSemitones $note]
+    set modSt [dict get $accidentalSemitones $accidental]
+    set st [expr { $noteSt + $modSt }]
+    set noteFreq [expr { 440.0 * (2.0 ** (($octave == "" ? 0 : ($octave - 4)) + $st / 12.0)) }]
+    set soundName note-$player-$note
+    Wish Supercollider sound $soundName attr freq is $noteFreq
+    Wish Supercollider plays sound $soundName {
+        arg freq = 440.0;
+        var envgen;
+        envgen = EnvGen.kr(Env.adsr(sustainLevel: 0.1));
+        Pan2.ar(Saw.ar(freq) * 0.5 * envgen, 0.0);
+    }
+ 
+    When the clock time is /t/ {
+        When /nobody/ claims $soundName has start time /startTime/ {
+            Hold $soundName { Claim $soundName has start time $t }
+        }
+        When $player has region /r/ & $soundName has start time /startTime/ {
+            # set radius [expr { max([region width $r], [region height $r])/2 + 10 }]
+            set radius [expr { ($t - $startTime) * 500 }]
+            Wish $player draws a circle with radius $radius color red
+        }
+    }
+    On unmatch { Hold $soundName { } }
+}

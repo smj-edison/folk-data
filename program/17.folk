@@ -1,0 +1,7 @@
+When /origin/ is origin-point &\
+     /iHat/ is i-hat & /jHat/ is j-hat &\
+     tag /origin/ has centroid /oc/ on display /disp/ &\
+     tag /iHat/ has centroid /ic/ on display /disp/ &\
+     tag /jHat/ has centroid /jc/ on display /disp/ {
+    Claim $this has origin $oc i-hat $ic j-hat $jc
+}

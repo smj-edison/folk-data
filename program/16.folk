@@ -1,0 +1,38 @@
+proc matvecmul {matrix vector} {
+  lassign [lindex $matrix 0] mat00 mat01
+  lassign [lindex $matrix 1] mat10 mat11
+  lassign $vector vec0 vec1
+  return [list [expr {$mat00 * $vec0 + $mat01 * $vec1}] \
+               [expr {$mat10 * $vec0 + $mat11 * $vec1}]]
+}
+proc vecadd {v1 v2} {
+  lassign $v1 x1 y1; lassign $v2 x2 y2
+  return [list [+ $x1 $x2] [+ $y1 $y2]]
+}
+When /origin/ is origin-point &\
+     /iHat/ is i-hat & /jHat/ is j-hat &\
+     tag /origin/ has centroid /oc/ on display /disp/ &\
+     tag /iHat/ has centroid /ic/ on display /disp/ &\
+     tag /jHat/ has centroid /jc/ on display /disp/ {
+  Wish tag $origin is stabilized
+  Wish tag $iHat is stabilized; Wish tag $jHat is stabilized
+  set lines [list]
+  lassign $oc ox oy; lassign $ic ix iy; lassign $jc jx jy
+  set matrix [list [list [- $ix $ox] [- $jx $ox]] \
+                   [list [- $iy $oy] [- $jy $oy]]]
+  for {set i -5} {$i <= 5} {incr i} {
+    set p1 [vecadd [matvecmul $matrix [list $i -5]] $oc]
+    set p2 [vecadd [matvecmul $matrix [list $i 5]] $oc]
+    set p3 [vecadd [matvecmul $matrix [list -5 $i]] $oc]
+    set p4 [vecadd [matvecmul $matrix [list 5 $i]] $oc]
+    lappend p1 [lindex $oc 2]; lappend p2 [lindex $oc 2]
+    lappend p3 [lindex $oc 2]; lappend p4 [lindex $oc 2]
+    lappend lines [list $p1 $p2 white -2] [list $p3 $p4 white -2]
+  }
+  lappend lines [list $oc $ic green -1] [list $oc $jc red -1]
+  foreach line $lines {
+    Wish to draw a stroke on display $disp with \
+         points [lrange $line 0 1] width 6 \
+         color [lindex $line 2] layer [lindex $line 3]
+  }
+}

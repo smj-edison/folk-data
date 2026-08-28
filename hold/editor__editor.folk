@@ -1,0 +1,15 @@
+builtin-programs/editor/editor.folk
+
+buffer-for:173 {builtin-programs/editor/editor.folk claims editor buffer for 173 is {
+
+
+
+
+
+
+
+
+Wish $this is outlined magenta
+
+}}
+{font-options-of:172 editor:173} {builtin-programs/editor/editor.folk claims editor {172 editor} on program 173 has font options with scale 0.0077812273803}

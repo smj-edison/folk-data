@@ -1,0 +1,19 @@
+proc myFormat {meters} {
+  return [format {%0.2f} [* $meters 100]]
+}
+
+When /someone/ has 2d matrix /matrix/ /...anything/ &\
+     $this has region /r/ {
+  set radians [region angle $r]
+  lassign [region centroid [region move $r up 80px]] x y
+  set m00 [myFormat [lindex $matrix 0 0]]; set m01 [myFormat [lindex $matrix 0 1]]
+  set m10 [myFormat [lindex $matrix 1 0]]; set m11 [myFormat [lindex $matrix 1 1]]
+  Wish to draw text with position [list [- $x 5] [- $y 5]] \
+       text $m00 scale 1 radians $radians anchor bottomright
+  Wish to draw text with position [list [- $x 5] [+ $y 5]] \
+       text $m10 scale 1 radians $radians anchor topright
+  Wish to draw text with position [list [+ $x 5] [- $y 5]] \
+       text $m01 scale 1 radians $radians anchor bottomleft
+  Wish to draw text with position [list [+ $x 5] [+ $y 5]] \
+       text $m11 scale 1 radians $radians anchor topleft
+}

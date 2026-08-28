@@ -1,0 +1,17 @@
+When /origin/ is origin-point &\
+     /iHat/ is i-hat & /jHat/ is j-hat &\
+     tag /origin/ has centroid /oc/ on display /disp/ &\
+     tag /iHat/ has centroid /ic/ on display /disp/ &\
+     tag /jHat/ has centroid /jc/ on display /disp/ {
+  Wish tag $origin is stabilized
+  Wish tag $iHat is stabilized
+  Wish tag $jHat is stabilized
+  
+  lassign $oc ox oy
+  lassign $ic ix iy
+  lassign $jc jx jy
+
+  set matrix [list [list [- $ix $ox] [- $jx $ox]] \
+                   [list [- $iy $oy] [- $jy $oy]]]
+  Claim $this has 2d matrix $matrix origin $oc
+}

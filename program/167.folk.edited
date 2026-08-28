@@ -1,0 +1,3 @@
+When /someone/ wishes to do something {
+  Wish $this is labelled "Hi Josh!"
+}

@@ -1,0 +1,7 @@
+set points {2 3 4 59 1 5 7 6 90 84}
+
+foreach x $points {
+    foreach y $points {
+        Wish $x is connected to $y
+    }
+}

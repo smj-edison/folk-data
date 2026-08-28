@@ -1,0 +1,33 @@
+Wish $this is titled "Matrix drawing"
+proc matvecmul {matrix vector} {
+  lassign [lindex $matrix 0] mat00 mat01
+  lassign [lindex $matrix 1] mat10 mat11
+  lassign $vector vec0 vec1
+  return [list [expr {$mat00 * $vec0 + $mat01 * $vec1}] \
+               [expr {$mat10 * $vec0 + $mat11 * $vec1}]]
+}
+proc vecadd {v1 v2} {
+  lassign $v1 x1 y1; lassign $v2 x2 y2
+  return [list [+ $x1 $x2] [+ $y1 $y2]]
+}
+When /someone/ has 2d matrix /matrix/ origin /oc/ \
+                   i-hat /ic/ j-hat /jc/ display /disp/ {
+  set lines [list [list $oc $ic green -1] [list $oc $jc red -1]]
+  lassign $oc ox oy oz
+  set count 3
+  for {set i -$count} {$i <= $count} {incr i} {
+    set p1 [vecadd [matvecmul $matrix [list $i -$count]] $oc]
+    set p2 [vecadd [matvecmul $matrix [list $i $count]] $oc]
+    set p3 [vecadd [matvecmul $matrix [list -$count $i]] $oc]
+    set p4 [vecadd [matvecmul $matrix [list $count $i]] $oc]
+    lappend p1 [lindex $oc 2]; lappend p2 [lindex $oc 2]
+    lappend p3 [lindex $oc 2]; lappend p4 [lindex $oc 2]
+    lappend lines [list $p1 $p2 white -2] [list $p3 $p4 white -2]
+  }
+  foreach line $lines {
+    Wish to draw a stroke on display $disp with \
+         points [lrange $line 0 1] width 6 \
+         color [lindex $line 2] layer [lindex $line 3]
+  }
+}
+

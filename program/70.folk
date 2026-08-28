@@ -1,0 +1,3 @@
+When /someone/ wishes my name to show {
+  Wish $this is labelled "Nathanael"
+}

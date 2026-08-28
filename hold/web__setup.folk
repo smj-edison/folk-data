@@ -1,0 +1,6 @@
+builtin-programs/web/setup.folk
+
+{camera /dev/v4l/by-path/pci-0000:05:00.4-usb-0:1:1.0-video-index0} {when {Wish $::thisNode uses camera "/dev/v4l/by-path/pci-0000:05:00.4-usb-0:1:1.0-video-index0" with width 1920 height 1080 framerate 60.0} with environment {}}
+display {when {Wish $::thisNode uses display "monitor" with width 1920 height 1080 refreshRate 60000} with environment {}}
+{display monitor} {when {Wish $::thisNode uses display "monitor" with width 1920 height 1080 refreshRate 60000} with environment {}}
+{camera /dev/v4l/by-path/pci-0000:05:00.3-usb-0:3:1.0-video-index0} {when {Wish $::thisNode uses camera "/dev/v4l/by-path/pci-0000:05:00.3-usb-0:3:1.0-video-index0" with width 1920 height 1080 framerate 60.0} with environment {}}

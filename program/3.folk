@@ -1,0 +1,3 @@
+When /id/ has program /anything/ {
+    Wish $id is outlined red
+}

@@ -1,0 +1,3 @@
+When $this has camera slice /slice/ {
+    Wish $this displays camera slice $slice
+}

@@ -1,0 +1,5 @@
+When /someone/ wishes /p1/ is titled "Matrix drawing" &\
+     /someone/ wishes /p2/ is titled "Centroid calculation" &\
+     /someone/ wishes /p3/ is titled "Matrix calculation" {
+    Claim group $this contains $p1 $p2 $p3
+}

@@ -1,0 +1,20 @@
+Wish tag $this is stabilized
+Claim $this is a 2x2 matrix
+
+Wish /$this/ is 123
+
+Hold {
+  Claim $this has matrix data {
+    {2 0}
+    {0 1}
+  }
+}
+
+
+
+
+
+
+
+
+

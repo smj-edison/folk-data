@@ -1,0 +1,4 @@
+When /someone/ wishes to post a gist {
+  githubGist::postGist [dict create README.md "# Hello world!"] "test3"
+}
+

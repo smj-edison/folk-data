@@ -1,0 +1,16 @@
+Claim matrix scale is 80
+When /matrix/ has matrix data /data/ &\
+     /matrix/ is a 2x2 matrix &\
+     matrix scale is /scale/ {
+  set m00 [lindex $data 0 0]; set m10 [lindex $data 1 0]
+  set m01 [lindex $data 0 1]; set m11 [lindex $data 1 1]
+  set offset {0 150}
+
+  Wish $matrix draws a line from {0 0} to \
+         [list [* $m00 $scale] [* -1 [* $m10 $scale]]] \
+         with color green offset $offset thickness 50
+  Wish $matrix draws a line from {0 0} to \
+         [list [* $m01 $scale] [* -1 [* $m11 $scale]]] \
+         with color red offset $offset thickness 50
+}
+

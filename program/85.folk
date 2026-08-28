@@ -1,0 +1,27 @@
+proc myFormat {meters} {
+  return [format {%0.2f} [* $meters 100]]
+}
+
+Wish tag $this is stabilized
+When /someone/ has 2d matrix /matrix/ /...anything/ &\
+     $this has region /r/ {
+  set offsetX 0; set offsetY 220
+  set spacingX 10; set spacingY 5
+  
+  set m00 [myFormat [lindex $matrix 0 0]]; set m01 [myFormat [lindex $matrix 0 1]]
+  set m10 [myFormat [lindex $matrix 1 0]]; set m11 [myFormat [lindex $matrix 1 1]]
+  # because Y is up in most math, not down
+  set m10 [* $m10 -1]; set m11 [* $m11 -1]
+  
+  Wish $this draws text $m00 with color white anchor bottomright \
+       offset [list [- $offsetX $spacingX] [- $offsetY $spacingY]]
+  Wish $this draws text $m10 with color white anchor topright \
+       offset [list [- $offsetX $spacingX] [+ $offsetY $spacingY]]
+  Wish $this draws text $m01 with color white anchor bottomleft \
+       offset [list [+ $offsetX $spacingX] [- $offsetY $spacingY]]
+  Wish $this draws text $m11 with color white anchor topleft \
+       offset [list [+ $offsetX $spacingX] [+ $offsetY $spacingY]]
+}
+
+
+

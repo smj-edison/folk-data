@@ -1,0 +1,5 @@
+Wish to draw text onto $this with \
+  position {0.0 0.0} \
+  text "hello world" \
+  scale 0.02 anchor {0.0 0.0} \
+  font NeomatrixCore

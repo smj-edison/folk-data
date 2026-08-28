@@ -1,0 +1,21 @@
+Wish $this is titled "Centroid calculation"
+When when tag /tag/ has centroid /any/ on display /any/ /lambda/ with environment /e/ &\
+     tag /tag/ has quad /q/ &\
+     display /disp/ has intrinsics /any/ {
+    set tagCenter [dict get [lindex $q 0 2 2] t]
+    Wish $this is labelled [lindex $q 1]
+    set centroid [quad centroid [quad change $q "display $disp"]]
+    Claim tag $tag has centroid $centroid on display $disp
+}
+
+When /someone/ wishes to draw a stroke on display /disp/ with /...options/ &\
+     display /disp/ has width /width/ height /height/ &\
+     display /disp/ has intrinsics /intrinsics/ {
+    set points [dict get $options points]
+    set projectedPoints [lmap point $points {
+        intrinsics project $intrinsics $width $height $point
+    }]
+    dict set options points $projectedPoints
+    Wish to draw a stroke with {*}$options
+}
+

@@ -1,0 +1,6 @@
+Wish $this is outlined blue
+Wish $this is labelled hello
+When $this points up at /program/ {
+  Wish $program is labelled "pointed at"
+}
+

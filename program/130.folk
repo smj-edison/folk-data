@@ -1,0 +1,17 @@
+When when tag /tag/ has centroid /any/ on display /any/ /lambda/ with environment /e/ &\
+     /tag/ has quad /q/ &\
+     display /disp/ has intrinsics /any/ {
+    set centroid [quad centroid [quad change $q "display $disp"]]
+    Claim tag $tag has centroid $centroid on display $disp
+}
+
+When /someone/ wishes to draw a stroke on display /disp/ with /...options/ &\
+     display /disp/ has width /width/ height /height/ &\
+     display /disp/ has intrinsics /intrinsics/ {
+    set points [dict get $options points]
+    set projectedPoints [lmap point $points {
+        intrinsics project $intrinsics $width $height $point
+    }]
+    dict set options points $projectedPoints
+    Wish to draw a stroke with {*}$options
+}
