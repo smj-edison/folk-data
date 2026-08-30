@@ -1,15 +1,29 @@
 builtin-programs/editor/editor.folk
 
-buffer-for:173 {builtin-programs/editor/editor.folk claims editor buffer for 173 is {
-
-
-
-
-
-
-
-
-Wish $this is outlined magenta
-
-}}
+buffer-for:173 {builtin-programs/editor/editor.folk claims editor buffer for 173 is Wish\ \$this\ is\ outlined\ blue\n\n\n\n\n\n\nExpect!\ the\ points\ library\ is\ /pointsLib/\nWish\ to\ draw\ a\ line\ onto\ \$this\ with\ \\\n\ \ \ \ \ points\ \{\{0.05\ 0.05\}\ \{0.07\ 0.07\}\}\ \\\n\ \ \ \ \ width\ 0.005\ color\ green\nset\ start\ \[\$pointsLib\ point\ -0.05\ 0.01\]\nset\ end\ \[\$pointsLib\ point\ -0.15\ 0.01\]\n\nWhen\ point\ \$start\ has\ point\ \\\n\ \ \ \ \ \ \ \ \ /otherStart/\ on\ 176\ &\\\n\ \ \ \ \ point\ \$end\ has\ point\ \\\n\ \ \ \ \ \ \ \ \ /otherEnd/\ on\ 176\ \{\n\ \ set\ startP\ \[lindex\ \$otherStart\ 2\]\n\ \ set\ endP\ \[lindex\ \$otherEnd\ 2\]\n\ \ \n\ \ Wish\ to\ draw\ a\ line\ onto\ 176\ with\ \\\n\ \ \ \ points\ \[list\ \$startP\ \$endP\]\ \\\n\ \ \ \ width\ 0.005\ color\ green\n\}}
 {font-options-of:172 editor:173} {builtin-programs/editor/editor.folk claims editor {172 editor} on program 173 has font options with scale 0.0077812273803}
+buffer-for:174 {builtin-programs/editor/editor.folk claims editor buffer for 174 is {Claim $this is an editor}}
+{font-options-of:172 editor:174} {builtin-programs/editor/editor.folk claims editor {172 editor} on program 174 has font options with scale 0.0077812273803}
+{font-options-of:172 editor:172 editor} {builtin-programs/editor/editor.folk claims editor {172 editor} on program {172 editor} has font options with scale 0.01}
+font-options-of:174:173 {builtin-programs/editor/editor.folk claims editor 174 on program 173 has font options with scale 0.00855935011833}
+{font-options-of:172 editor:table} {builtin-programs/editor/editor.folk claims editor {172 editor} on program table has font options with scale 0.01}
+{font-options-of:174:172 editor} {builtin-programs/editor/editor.folk claims editor 174 on program {172 editor} has font options with scale 0.003}
+buffer-for:172 {builtin-programs/editor/editor.folk claims editor buffer for 172 is {Claim $this is a keyboard with path /dev/input/by-path/pci-0000:05:00.4-usbv2-0:2:1.0-event-kbd
+}}
+font-options-of:174:172 {builtin-programs/editor/editor.folk claims editor 174 on program 172 has font options with scale 0.003}
+buffer-for:175 {builtin-programs/editor/editor.folk claims editor buffer for 175 is {# blank
+
+
+
+
+
+Wish $this is labelled "hello!"
+}}
+font-options-of:174:175 {builtin-programs/editor/editor.folk claims editor 174 on program 175 has font options with scale 0.00855935011835}
+buffer-for:176 {builtin-programs/editor/editor.folk claims editor buffer for 176 is {# blank
+Wish $this is outlined magenta}}
+{font-options-of:172 editor:176} {builtin-programs/editor/editor.folk claims editor {172 editor} on program 176 has font options with scale 0.007073843073}
+font-options-of:174:176 {builtin-programs/editor/editor.folk claims editor 174 on program 176 has font options with scale 0.003}
+buffer-for:177 {builtin-programs/editor/editor.folk claims editor buffer for 177 is {# blank
+}}
+{font-options-of:172 editor:177} {builtin-programs/editor/editor.folk claims editor {172 editor} on program 177 has font options with scale 0.003}

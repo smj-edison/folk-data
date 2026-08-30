@@ -1,9 +1,25 @@
+Wish $this is outlined blue
 
 
 
 
 
 
+Expect! the points library is /pointsLib/
+Wish to draw a line onto $this with \
+     points {{0.05 0.05} {0.07 0.07}} \
+     width 0.005 color green
+set start [$pointsLib point -0.05 0.01]
+set end [$pointsLib point -0.15 0.01]
 
-Wish $this is outlined magenta
-
+When point $start has point \
+         /otherStart/ on 176 &\
+     point $end has point \
+         /otherEnd/ on 176 {
+  set startP [lindex $otherStart 2]
+  set endP [lindex $otherEnd 2]
+  
+  Wish to draw a line onto 176 with \
+    points [list $startP $endP] \
+    width 0.005 color green
+}
